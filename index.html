@@ -14,15 +14,18 @@
       font-size:15px;text-shadow:0 2px 4px #000;z-index:5;}
   #hud{display:flex;flex-direction:column;gap:4px;}
   #status{text-align:right;max-width:55%;}
-  .badge{display:inline-block;padding:3px 9px;border-radius:20px;
+  .badge{display:inline-flex;align-items:center;gap:6px;padding:3px 9px;border-radius:20px;
          background:rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.15);
          margin:2px 0;font-size:13px;}
+  .badge svg{width:16px;height:16px;flex:0 0 auto;display:block;}
   #mic-btn{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);
            padding:14px 26px;border-radius:40px;border:none;
            background:linear-gradient(135deg,#7b3fe4,#e94fa1);
            color:#fff;font-size:15px;font-weight:600;letter-spacing:.5px;
            box-shadow:0 6px 24px rgba(123,63,228,.6);z-index:10;
-           cursor:pointer;touch-action:manipulation;}
+           cursor:pointer;touch-action:manipulation;
+           display:flex;align-items:center;gap:8px;}
+  #mic-btn svg{width:20px;height:20px;display:block;}
   #mic-btn.listening{background:linear-gradient(135deg,#19d36b,#0fa85a);
                      box-shadow:0 0 30px #19d36b;animation:pulse 1.2s infinite;}
   @keyframes pulse{0%,100%{transform:translateX(-50%) scale(1);}
@@ -33,12 +36,16 @@
   #overlay h1{font-size:34px;margin:0 0 8px;
               background:linear-gradient(135deg,#c084fc,#f472b6,#38bdf8);
               -webkit-background-clip:text;background-clip:text;color:transparent;}
-  #overlay p{margin:6px 0;font-size:15px;color:#c9c5e8;max-width:480px;line-height:1.5;}
+  #overlay p{margin:6px 0;font-size:15px;color:#c9c5e8;max-width:480px;line-height:1.5;
+             display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;}
+  #overlay p svg{width:18px;height:18px;display:block;}
   #overlay .key{color:#facc15;font-weight:700;}
   #overlay button{margin-top:22px;padding:14px 34px;border-radius:40px;border:none;
                   background:linear-gradient(135deg,#7b3fe4,#e94fa1);color:#fff;
                   font-size:17px;font-weight:700;box-shadow:0 6px 24px rgba(233,79,161,.5);
-                  cursor:pointer;touch-action:manipulation;}
+                  cursor:pointer;touch-action:manipulation;
+                  display:flex;align-items:center;gap:8px;}
+  #overlay button svg{width:20px;height:20px;display:block;}
   #overlay button:disabled{opacity:.6;cursor:default;}
   .micro-note{font-size:13px;color:#a9a4d4;margin-top:10px;line-height:1.4;}
   #hint{position:fixed;bottom:78px;left:50%;transform:translateX(-50%);
@@ -46,7 +53,7 @@
         text-shadow:0 2px 4px #000;white-space:nowrap;text-align:center;}
   .flash{position:fixed;inset:0;pointer-events:none;z-index:8;opacity:0;
          transition:opacity .25s;}
-  #spell-popup{position:fixed;top:32%;left:50%;
+  #spell-popup{position:fixed;top:42%;left:50%;
                transform:translate(-50%,-50%) scale(0.6);
                font-size:clamp(28px,9vw,54px);font-weight:900;letter-spacing:2px;
                z-index:15;pointer-events:none;opacity:0;white-space:nowrap;
@@ -72,10 +79,12 @@
               transition:width .3s ease-out;}
   #healthbar .hearts{position:absolute;inset:0;display:flex;align-items:center;
                      justify-content:center;font-size:11px;font-weight:700;
-                     color:#fff;text-shadow:0 1px 2px #000;letter-spacing:1px;}
+                     color:#fff;text-shadow:0 1px 2px #000;letter-spacing:1px;
+                     gap:2px;}
+  #healthbar .hearts svg{width:12px;height:12px;display:block;}
 
-  #levelBadge{position:fixed;top:220px;left:14px;z-index:6;pointer-events:none;}
-  #levelBadge .badge{display:none;}
+  #levelBadge{position:fixed;top:340px;left:14px;z-index:6;pointer-events:none;}
+  #levelBadge .badge{display:inline-flex;}
   #levelProgress{position:fixed;top:126px;left:14px;width:180px;height:8px;
                  background:rgba(0,0,0,.5);border:2px solid rgba(255,255,255,.2);
                  border-radius:6px;z-index:6;overflow:hidden;pointer-events:none;}
@@ -92,15 +101,21 @@
                    -webkit-background-clip:text;background-clip:text;color:transparent;
                    letter-spacing:1px;}
   #levelOverlay .sub{font-size:14px;color:#c9c5e8;margin:2px 0 14px;}
-  #levelOverlay .stats{font-size:15px;color:#fff;margin:4px 0;line-height:1.6;}
+  #levelOverlay .stats{font-size:15px;color:#fff;margin:4px 0;line-height:1.6;
+                       display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;}
+  #levelOverlay .stats svg{width:18px;height:18px;display:block;}
   #levelOverlay .key{color:#facc15;font-weight:700;}
   #levelOverlay button{margin-top:22px;padding:14px 34px;border-radius:40px;border:none;
                        background:linear-gradient(135deg,#7b3fe4,#e94fa1);color:#fff;
                        font-size:17px;font-weight:700;
                        box-shadow:0 6px 24px rgba(233,79,161,.5);cursor:pointer;
-                       touch-action:manipulation;}
+                       touch-action:manipulation;
+                       display:flex;align-items:center;gap:8px;}
+  #levelOverlay button svg{width:20px;height:20px;display:block;}
   #levelOverlay .lvlIcon{font-size:64px;margin-bottom:6px;
-                         filter:drop-shadow(0 0 20px rgba(255,255,255,.3));}
+                         filter:drop-shadow(0 0 20px rgba(255,255,255,.3));
+                         display:flex;align-items:center;justify-content:center;}
+  #levelOverlay .lvlIcon svg{width:64px;height:64px;display:block;}
 
   #mic-btn,#overlay button,#levelOverlay button{
     -webkit-tap-highlight-color:transparent;
@@ -113,24 +128,6 @@
   #levelOverlay button:focus,#levelOverlay button:focus-visible,#levelOverlay button:active{
     outline:none;
   }
-
-#overlay{position:fixed;inset:0;background:rgba(5,3,20,.92);
-         display:flex;flex-direction:column;justify-content:center;align-items:center;
-         text-align:center;padding:24px;z-index:20;overflow:hidden;}
-
-#spell-popup{
-  position:fixed;
-  top:42%;              /* было 32% — опустили ниже центра */
-  left:50%;
-  transform:translate(-50%,-50%) scale(0.6);
- 
-
-}
-
-
-#levelBadge   { top: 340px; }   /* 220 + 120 */
-
-
 </style>
 </head>
 <body>
@@ -138,54 +135,59 @@
 
 <div id="ui">
   <div id="hud">
-    <div class="badge">🏆 Очки: <span id="score">0</span></div>
-    <div class="badge">💰 Монеты: <span id="coins">0</span></div>
-    <div class="badge">📍 Путь: <span id="dist">0</span> м</div>
+    <div class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="#facc15" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg> Очки: <span id="score">0</span></div>
+    <div class="badge"><svg viewBox="0 0 24 24" fill="#facc15" stroke="#b45309" stroke-width="1"><circle cx="12" cy="12" r="9"/><text x="12" y="16" text-anchor="middle" font-size="10" font-weight="bold" fill="#b45309">★</text></svg> Монеты: <span id="coins">0</span></div>
+    <div class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg> Путь: <span id="dist">0</span> м</div>
   </div>
   <div id="status">
-    <div class="badge" id="ghost">👻 Бесплотный: —</div>
-    <div class="badge" id="magnet">🧲 Магнифико: —</div>
-    <div class="badge" id="levitate">🕊 Левитация: —</div>
-    <div class="badge" id="spell" style="display:none">✨ Заклинание: готово</div>
+    <div class="badge" id="ghost"><svg viewBox="0 0 24 24" fill="#7dd3fc" stroke="#0369a1" stroke-width="1.5"><path d="M9 10h.01M15 10h.01M12 2a7 7 0 0 0-7 7v11l2-2 2 2 2-2 2 2 2-2 2 2V9a7 7 0 0 0-7-7z"/></svg> Бесплотный: —</div>
+    <div class="badge" id="magnet"><svg viewBox="0 0 24 24" fill="none" stroke="#c084fc" stroke-width="2" stroke-linecap="round"><path d="M6 15a6 6 0 0 0 12 0V3h-4v12a2 2 0 0 1-4 0V3H6v12z"/></svg> Магнифико: —</div>
+    <div class="badge" id="levitate"><svg viewBox="0 0 24 24" fill="#fde68a" stroke="#b45309" stroke-width="1.5"><path d="M12 2l2 7h7l-5.5 4 2 7L12 16l-5.5 4 2-7L3 9h7z"/></svg> Левитация: —</div>
+    <div class="badge" id="spell" style="display:none"><svg viewBox="0 0 24 24" fill="#facc15" stroke="#b45309" stroke-width="1.5"><path d="M12 2l1.5 5.5L19 9l-5.5 1.5L12 16l-1.5-5.5L5 9l5.5-1.5z"/></svg> Заклинание: готово</div>
   </div>
 </div>
 
-<div id="levelBadge">
-  <div class="badge">🗺 <span id="levelName">Волшебная Ночь</span></div>
-  <div class="badge">🎯 Уровень <span id="levelNum">1</span> / 7 · цель <span id="levelGoal">150</span> м</div>
 </div>
 <div id="levelProgress"><div id="levelProgressFill"></div></div>
 
 <div id="healthbar">
   <div id="healthfill"></div>
-  <div class="hearts" id="healthtext">❤️ 5 / 5</div>
+  <div class="hearts" id="healthtext"></div>
 </div>
 
-<button id="mic-btn">🎤 Включить микрофон</button>
+<button id="mic-btn">
+  <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><path d="M12 19v3"/></svg>
+  Включить микрофон
+</button>
 <div class="flash" id="flash"></div>
 <div id="timerewind"></div>
 <div id="confuse-flash"></div>
 <div id="spell-popup"></div>
 
 <div id="overlay">
-  <p>🎤 <span class="key">«Фокус Покус»</span> — бесплотность на 15 секунд.</p>
-  <p>🎤 <span class="key">«Абракадабра»</span> — уничтожает ближайшее препятствие.</p>
-  <p>🎤 <span class="key">«Магнифико»</span> — магнетизм на 10 секунд.</p>
-  <p>🎤 <span class="key">«Темпус»</span> — откат во времени на 7 секунд назад.</p>
-  <p>🎤 <span class="key">«Торнадо»</span> — ураган, уничтожающий до 3 препятствий впереди.</p>
-  <p>🎤 <span class="key">«Левитация»</span> — 10 секунд паришь в небе.</p>
-  <p>🎤 <span class="key">«Сангуис»</span> — самоисцеление.</p>
+  <p><svg viewBox="0 0 24 24" fill="none" stroke="#7dd3fc" stroke-width="2" stroke-linecap="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><path d="M12 19v3"/></svg> <span class="key">«Фокус Покус»</span> — бесплотность на 15 секунд.</p>
+  <p><svg viewBox="0 0 24 24" fill="none" stroke="#fbbf24" stroke-width="2" stroke-linecap="round"><path d="M13 2L3 14h8l-1 8 10-12h-8l1-8z"/></svg> <span class="key">«Абракадабра»</span> — уничтожает ближайшее препятствие.</p>
+  <p><svg viewBox="0 0 24 24" fill="none" stroke="#c084fc" stroke-width="2" stroke-linecap="round"><path d="M6 15a6 6 0 0 0 12 0V3h-4v12a2 2 0 0 1-4 0V3H6v12z"/></svg> <span class="key">«Магнифико»</span> — магнетизм на 10 секунд.</p>
+  <p><svg viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg> <span class="key">«Темпус»</span> — откат во времени на 7 секунд назад.</p>
+  <p><svg viewBox="0 0 24 24" fill="none" stroke="#a3e635" stroke-width="2" stroke-linecap="round"><path d="M12 2v20M4 12h16M6 6l12 12M18 6L6 18"/></svg> <span class="key">«Торнадо»</span> — ураган, уничтожающий до 3 препятствий впереди.</p>
+  <p><svg viewBox="0 0 24 24" fill="none" stroke="#fde68a" stroke-width="2" stroke-linecap="round"><path d="M12 2l2 7h7l-5.5 4 2 7L12 16l-5.5 4 2-7L3 9h7z"/></svg> <span class="key">«Левитация»</span> — 10 секунд паришь в небе.</p>
+  <p><svg viewBox="0 0 24 24" fill="none" stroke="#f9a8d4" stroke-width="2" stroke-linecap="round"><path d="M12 21s-7-4.5-7-10a5 5 0 0 1 9-3 5 5 0 0 1 9 3c0 5.5-7 10-7 10z"/></svg> <span class="key">«Сангуис»</span> — самоисцеление.</p>
   <p>Управление: <span class="key">тап / пробел</span> — прыжок, <span class="key">двойной тап</span> — двойной прыжок.</p>
-  <button id="start-btn">Начать игру</button>
-
+  <button id="start-btn">
+    <svg viewBox="0 0 24 24" fill="#fff" stroke="none"><polygon points="6,4 20,12 6,20"/></svg>
+    Начать игру
+  </button>
 </div>
 
 <div id="levelOverlay">
-  <div class="lvlIcon" id="lvlIcon">✨</div>
+  <div class="lvlIcon" id="lvlIcon"><svg viewBox="0 0 24 24" fill="#facc15" stroke="#b45309" stroke-width="1.5"><path d="M12 2l1.5 5.5L19 9l-5.5 1.5L12 16l-1.5-5.5L5 9l5.5-1.5z"/></svg></div>
   <h2 id="lvlTitle">Уровень пройден!</h2>
   <p class="sub" id="lvlSub">Волшебная Ночь</p>
   <p class="stats" id="lvlStats"></p>
-  <button id="lvlNextBtn">Дальше</button>
+  <button id="lvlNextBtn">
+    <svg viewBox="0 0 24 24" fill="#fff" stroke="none"><polygon points="6,4 20,12 6,20"/></svg>
+    Дальше
+  </button>
 </div>
 
 <script>
@@ -213,7 +215,7 @@ const LEVELS = [
     accent: 'rgba(124,95,214,.9)',
     moon: '#fdf3d0',
     stars: true,
-   obstacleTypes: ['rock','spike','crystal','pillar'], 
+    obstacleTypes: ['rock','spike','crystal','pillar'],
     speedMul: 1.00,
     spawnMin: 1.6, spawnMax: 2.4,
     coinRate: 1.6,
@@ -228,7 +230,7 @@ const LEVELS = [
     accent: 'rgba(251,191,36,.95)',
     moon: '#fff2c0',
     stars: false,
-     obstacleTypes: ['cactus','sandtower'],
+    obstacleTypes: ['cactus','sandtower'],
     speedMul: 1.10,
     spawnMin: 1.3, spawnMax: 2.0,
     coinRate: 1.5,
@@ -243,7 +245,7 @@ const LEVELS = [
     accent: 'rgba(96,165,250,.95)',
     moon: '#e0ecff',
     stars: true,
-    obstacleTypes: ['bookshelf','cauldron','crystal'], // кристалл — магический, вписывается
+    obstacleTypes: ['bookshelf','cauldron','crystal'],
     speedMul: 1.20,
     spawnMin: 1.1, spawnMax: 1.7,
     coinRate: 1.4,
@@ -258,7 +260,7 @@ const LEVELS = [
     accent: 'rgba(239,68,68,.95)',
     moon: '#ff8a5a',
     stars: false,
-     obstacleTypes: ['lavapool','magmaboulder','spike'], // spike — раскалённый шип
+    obstacleTypes: ['lavapool','magmaboulder','spike'],
     speedMul: 1.30,
     spawnMin: 0.95, spawnMax: 1.5,
     coinRate: 1.3,
@@ -273,7 +275,7 @@ const LEVELS = [
     accent: 'rgba(168,85,247,.95)',
     moon: '#c8b8ff',
     stars: true,
-   obstacleTypes: ['bonealtar','skulltower','pillar'], // pillar — костяная колонна
+    obstacleTypes: ['bonealtar','skulltower','pillar'],
     speedMul: 1.42,
     spawnMin: 0.8, spawnMax: 1.3,
     coinRate: 1.2,
@@ -288,7 +290,7 @@ const LEVELS = [
     accent: 'rgba(52,211,153,.95)',
     moon: '#d8ffe0',
     stars: false,
-        obstacleTypes: ['mushroom','thornvine','rock'], // rock — мшистый камень
+    obstacleTypes: ['mushroom','thornvine','rock'],
     speedMul: 1.55,
     spawnMin: 0.7, spawnMax: 1.1,
     coinRate: 1.1,
@@ -303,7 +305,7 @@ const LEVELS = [
     accent: 'rgba(244,114,182,.95)',
     moon: '#ffe0ff',
     stars: true,
-        obstacleTypes: ['portal','prism','crystal'], // всё магическое
+    obstacleTypes: ['portal','prism','crystal'],
     speedMul: 1.70,
     spawnMin: 0.6, spawnMax: 0.95,
     coinRate: 1.0,
@@ -311,6 +313,43 @@ const LEVELS = [
     desc: 'Финал. Порталы, призмы и всё сразу на максималке.'
   }
 ];
+
+/* ================= SVG ИКОНКИ ДЛЯ ИНТЕРФЕЙСА ================= */
+const ICONS = {
+  star: `<svg viewBox="0 0 24 24" fill="#facc15" stroke="#b45309" stroke-width="1.5"><path d="M12 2l1.5 5.5L19 9l-5.5 1.5L12 16l-1.5-5.5L5 9l5.5-1.5z"/></svg>`,
+  crown: `<svg viewBox="0 0 24 24" fill="#facc15" stroke="#b45309" stroke-width="1.5"><path d="M2 18h20l-2-10-5 4-3-6-3 6-5-4z"/></svg>`,
+  heart: `<svg viewBox="0 0 24 24" fill="#ef4444" stroke="#991b1b" stroke-width="1"><path d="M12 21s-7-4.5-7-10a5 5 0 0 1 9-3 5 5 0 0 1 9 3c0 5.5-7 10-7 10z"/></svg>`,
+  heartEmpty: `<svg viewBox="0 0 24 24" fill="#1a1430" stroke="#444" stroke-width="1.5"><path d="M12 21s-7-4.5-7-10a5 5 0 0 1 9-3 5 5 0 0 1 9 3c0 5.5-7 10-7 10z"/></svg>`,
+  moon: `<svg viewBox="0 0 24 24" fill="#fdf3d0"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>`,
+  desert: `<svg viewBox="0 0 24 24" fill="#c98a3a"><path d="M2 20h20M4 20l6-16 6 16M10 20l2-6 2 6"/></svg>`,
+  castle: `<svg viewBox="0 0 24 24" fill="#3a6aa0"><path d="M4 20V10l4-4 4 4 4-4 4 4v10H4z"/><rect x="8" y="14" width="2" height="6"/><rect x="14" y="14" width="2" height="6"/></svg>`,
+  volcano: `<svg viewBox="0 0 24 24" fill="#a01a05"><path d="M2 20h20L14 4h-4L2 20z"/><path d="M8 14l2-4 2 4h-4z" fill="#ff6a2a"/></svg>`,
+  skull: `<svg viewBox="0 0 24 24" fill="#c8b8ff"><path d="M12 2a8 8 0 0 0-8 8v6l2 2v2h12v-2l2-2v-6a8 8 0 0 0-8-8z"/><circle cx="9" cy="10" r="2" fill="#1a0a2a"/><circle cx="15" cy="10" r="2" fill="#1a0a2a"/></svg>`,
+  tree: `<svg viewBox="0 0 24 24" fill="#1a6a25"><path d="M12 2L6 12h4l-3 8h10l-3-8h4L12 2z"/></svg>`,
+  galaxy: `<svg viewBox="0 0 24 24" fill="#6a3aa0"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4" fill="#f472b6"/></svg>`
+};
+
+function getLevelIcon(icon){
+  const map = {
+    '🌙': ICONS.moon,
+    '🏜': ICONS.desert,
+    '🏰': ICONS.castle,
+    '🌋': ICONS.volcano,
+    '💀': ICONS.skull,
+    '🌲': ICONS.tree,
+    '🌌': ICONS.galaxy
+  };
+  return map[icon] || ICONS.star;
+}
+
+function renderHearts(){
+  const text = document.getElementById('healthtext');
+  let html = '';
+  for (let i = 0; i < G.maxHealth; i++){
+    html += i < G.health ? ICONS.heart : ICONS.heartEmpty;
+  }
+  text.innerHTML = html;
+}
 
 /* ================= СОСТОЯНИЕ ================= */
 const G = {
@@ -338,6 +377,8 @@ const G = {
   landingGrace:0,
   levelIndex:0,
   levelStartDistance:0,
+  levelStartScore:0,
+  levelStartCoins:0,
   levelTransition:false
 };
 G.groundY = () => H * 0.78;
@@ -496,14 +537,9 @@ function applyConfusion(){
 
 function updateHealthUI(){
   const fill = document.getElementById('healthfill');
-  const text = document.getElementById('healthtext');
   const pct = Math.max(0, G.health) / G.maxHealth * 100;
   fill.style.width = pct + '%';
-  let hearts = '';
-  for (let i=0;i<G.maxHealth;i++){
-    hearts += i < G.health ? '❤️' : '🖤';
-  }
-  text.textContent = hearts;
+  renderHearts();
 }
 
 /* ================= РИСОВАНИЕ МАГА ================= */
@@ -1004,26 +1040,18 @@ function spawnObstacle(){
   else if (type==='spike') o = {x:baseX, y:gy, w:34, h:52, type, hp:1, passed:false};
   else if (type==='crystal') o = {x:baseX, y:gy, w:38, h:64, type, hp:1, hue:Math.random()*60+260, passed:false};
   else if (type==='pillar') o = {x:baseX, y:gy, w:30, h:80, type, hp:1, passed:false};
-
-  // Уникальные препятствия
   else if (type==='cactus') o = {x:baseX, y:gy, w:36, h:58, type, hp:1, phase:Math.random()*6, passed:false};
   else if (type==='sandtower') o = {x:baseX, y:gy, w:42, h:70, type, hp:1, phase:Math.random()*6, passed:false};
-
   else if (type==='bookshelf') o = {x:baseX, y:gy, w:46, h:74, type, hp:1, bookHue:Math.random()*360, passed:false};
   else if (type==='cauldron') o = {x:baseX, y:gy, w:42, h:46, type, hp:1, bubblePhase:Math.random()*6, passed:false};
-
   else if (type==='lavapool') o = {x:baseX, y:gy, w:56, h:30, type, hp:1, phase:Math.random()*6, passed:false};
   else if (type==='magmaboulder') o = {x:baseX, y:gy, w:50, h:50, type, hp:1, phase:Math.random()*6, passed:false};
-
   else if (type==='bonealtar') o = {x:baseX, y:gy, w:44, h:60, type, hp:1, phase:Math.random()*6, passed:false};
   else if (type==='skulltower') o = {x:baseX, y:gy, w:36, h:78, type, hp:1, phase:Math.random()*6, passed:false};
-
   else if (type==='mushroom') o = {x:baseX, y:gy, w:44, h:54, type, hp:1, phase:Math.random()*6, passed:false};
   else if (type==='thornvine') o = {x:baseX, y:gy, w:34, h:66, type, hp:1, phase:Math.random()*6, passed:false};
-
   else if (type==='portal') o = {x:baseX, y:gy, w:50, h:76, type, hp:1, phase:Math.random()*6, passed:false};
   else if (type==='prism') o = {x:baseX, y:gy, w:42, h:68, type, hp:1, hue:Math.random()*360, passed:false};
-
   else o = {x:baseX, y:gy, w:30, h:80, type, hp:1, passed:false};
 
   G.obstacles.push(o);
@@ -1091,7 +1119,6 @@ function drawBackground(){
   const gy = G.groundY();
   const lvlIndex = G.levelIndex;
 
-  // УНИКАЛЬНЫЙ ФОН ПО УРОВНЯМ
   if (lvlIndex === 1) drawDesertBackdrop();
   else if (lvlIndex === 2) drawAcademyBackdrop();
   else if (lvlIndex === 3) drawVolcanoBackdrop();
@@ -1099,7 +1126,6 @@ function drawBackground(){
   else if (lvlIndex === 5) drawForestBackdrop();
   else if (lvlIndex === 6) drawCosmicBackdrop();
 
-  // Дальние холмы (общие, но с цветом уровня)
   ctx.fillStyle = 'rgba(30,20,60,.85)';
   ctx.beginPath();
   ctx.moveTo(0, gy);
@@ -1141,7 +1167,6 @@ function drawDesertBackdrop(){
   const gy = G.groundY();
   const t = G.t;
 
-  // Пирамиды
   ctx.save();
   ctx.globalAlpha = 0.45;
   for (let i = 0; i < 4; i++){
@@ -1164,7 +1189,6 @@ function drawDesertBackdrop(){
   }
   ctx.restore();
 
-  // Кактусы на заднем плане
   ctx.save();
   ctx.globalAlpha = 0.55;
   const cactiOff = (G.distance * 0.15) % 400;
@@ -1180,7 +1204,6 @@ function drawDesertBackdrop(){
   }
   ctx.restore();
 
-  // Песчаные дюны
   ctx.save();
   ctx.globalAlpha = 0.5;
   ctx.fillStyle = '#c98a3a';
@@ -1198,13 +1221,11 @@ function drawAcademyBackdrop(){
   const gy = G.groundY();
   const t = G.t;
 
-  // Большой замок
   ctx.save();
   ctx.globalAlpha = 0.5;
   const cx = W*0.72;
   const baseY = gy - 20;
 
-  // Главная башня
   ctx.fillStyle = '#2a3a5a';
   ctx.fillRect(cx - 30, baseY - 200, 60, 200);
   ctx.beginPath();
@@ -1213,7 +1234,6 @@ function drawAcademyBackdrop(){
   ctx.lineTo(cx + 38, baseY - 200);
   ctx.closePath(); ctx.fill();
 
-  // Боковые башни
   ctx.fillRect(cx - 80, baseY - 150, 36, 150);
   ctx.fillRect(cx + 44, baseY - 170, 36, 170);
   ctx.beginPath();
@@ -1227,7 +1247,6 @@ function drawAcademyBackdrop(){
   ctx.lineTo(cx + 84, baseY - 170);
   ctx.closePath(); ctx.fill();
 
-  // Окна светятся
   const windows = [
     [cx - 15, baseY - 170], [cx + 8, baseY - 140],
     [cx - 15, baseY - 100], [cx + 8, baseY - 70],
@@ -1241,7 +1260,6 @@ function drawAcademyBackdrop(){
   }
   ctx.restore();
 
-  // Садовые деревья
   ctx.save();
   ctx.globalAlpha = 0.4;
   const treeOff = (G.distance * 0.2) % 350;
@@ -1254,7 +1272,6 @@ function drawAcademyBackdrop(){
     ctx.beginPath(); ctx.arc(tx, gy - th - 8, 20, 0, Math.PI*2); ctx.fill();
     ctx.beginPath(); ctx.arc(tx - 14, gy - th, 14, 0, Math.PI*2); ctx.fill();
     ctx.beginPath(); ctx.arc(tx + 14, gy - th, 14, 0, Math.PI*2); ctx.fill();
-    // Магические светлячки
     const fl = 0.4 + Math.sin(t*3 + i)*0.3;
     ctx.fillStyle = `rgba(180,230,255,${fl})`;
     ctx.beginPath(); ctx.arc(tx + Math.sin(t + i)*8, gy - th - 20, 2, 0, Math.PI*2); ctx.fill();
@@ -1266,7 +1283,6 @@ function drawVolcanoBackdrop(){
   const gy = G.groundY();
   const t = G.t;
 
-  // Вулкан
   ctx.save();
   ctx.globalAlpha = 0.6;
   const vx = W*0.25;
@@ -1281,13 +1297,11 @@ function drawVolcanoBackdrop(){
   ctx.lineTo(vx + 160, gy - 20);
   ctx.closePath(); ctx.fill();
 
-  // Кратер светится
   ctx.fillStyle = `rgba(255,120,40,${0.6 + Math.sin(t*3)*0.3})`;
   ctx.beginPath();
   ctx.ellipse(vx, gy - vh + 8, 24, 6, 0, 0, Math.PI*2);
   ctx.fill();
 
-  // Лава стекает
   ctx.fillStyle = 'rgba(255,80,20,.7)';
   for (let i = 0; i < 3; i++){
     const lx = vx - 20 + i*20;
@@ -1301,7 +1315,6 @@ function drawVolcanoBackdrop(){
   }
   ctx.restore();
 
-  // Лавовые озёра на заднем плане
   ctx.save();
   ctx.globalAlpha = 0.45;
   const lavaOff = (G.distance * 0.25) % 500;
@@ -1318,7 +1331,6 @@ function drawVolcanoBackdrop(){
   }
   ctx.restore();
 
-  // Пепел падает
   ctx.save();
   ctx.globalAlpha = 0.5;
   for (let i = 0; i < 30; i++){
@@ -1334,15 +1346,12 @@ function drawNecropolisBackdrop(){
   const gy = G.groundY();
   const t = G.t;
 
-  // Тёмный храм
   ctx.save();
   ctx.globalAlpha = 0.55;
   const tx = W*0.7;
   const th = 220;
-  // Основное здание
   ctx.fillStyle = '#1a0a2a';
   ctx.fillRect(tx - 70, gy - th, 140, th);
-  // Колонны
   for (let i = 0; i < 5; i++){
     const cxx = tx - 70 + i*35;
     ctx.fillStyle = '#2a1040';
@@ -1350,7 +1359,6 @@ function drawNecropolisBackdrop(){
     ctx.fillStyle = '#3a1a55';
     ctx.fillRect(cxx - 2, gy - th, 16, 6);
   }
-  // Крыша-треугольник
   ctx.fillStyle = '#120520';
   ctx.beginPath();
   ctx.moveTo(tx - 80, gy - th);
@@ -1358,7 +1366,6 @@ function drawNecropolisBackdrop(){
   ctx.lineTo(tx + 80, gy - th);
   ctx.closePath(); ctx.fill();
 
-  // Черепа на фронтоне
   for (let i = 0; i < 3; i++){
     const sx = tx - 30 + i*30;
     const sy = gy - th - 15 + Math.sin(t*2 + i)*3;
@@ -1370,7 +1377,6 @@ function drawNecropolisBackdrop(){
   }
   ctx.restore();
 
-  // Костяные деревья
   ctx.save();
   ctx.globalAlpha = 0.45;
   const treeOff = (G.distance * 0.15) % 450;
@@ -1383,7 +1389,6 @@ function drawNecropolisBackdrop(){
     ctx.moveTo(bx, gy);
     ctx.lineTo(bx, gy - bh);
     ctx.stroke();
-    // Ветви
     ctx.lineWidth = 3;
     for (let b = 0; b < 4; b++){
       const by = gy - bh + b*12;
@@ -1394,7 +1399,6 @@ function drawNecropolisBackdrop(){
       ctx.lineTo(bx + 15 + b*3, by - 8);
       ctx.stroke();
     }
-    // Призрачный свет
     const gl = 0.3 + Math.sin(t*2 + i)*0.2;
     ctx.fillStyle = `rgba(168,85,247,${gl})`;
     ctx.beginPath();
@@ -1403,7 +1407,6 @@ function drawNecropolisBackdrop(){
   }
   ctx.restore();
 
-  // Туман у земли
   ctx.save();
   ctx.globalAlpha = 0.3;
   for (let i = 0; i < 4; i++){
@@ -1420,17 +1423,14 @@ function drawForestBackdrop(){
   const gy = G.groundY();
   const t = G.t;
 
-  // Дальние деревья
   ctx.save();
   ctx.globalAlpha = 0.5;
   const treeOff = (G.distance * 0.12) % 300;
   for (let i = -1; i < 7; i++){
     const tx = i*300 - treeOff + 50;
     const th = 100 + (i%4)*25;
-    // Ствол
     ctx.fillStyle = '#0a2a15';
     ctx.fillRect(tx - 6, gy - th, 12, th);
-    // Крона
     ctx.fillStyle = '#0f3a1a';
     ctx.beginPath();
     ctx.arc(tx, gy - th - 10, 35, 0, Math.PI*2); ctx.fill();
@@ -1438,7 +1438,6 @@ function drawForestBackdrop(){
     ctx.arc(tx - 25, gy - th + 5, 25, 0, Math.PI*2); ctx.fill();
     ctx.beginPath();
     ctx.arc(tx + 25, gy - th + 5, 25, 0, Math.PI*2); ctx.fill();
-    // Светящиеся глаза
     if (i % 3 === 0){
       const gl = 0.5 + Math.sin(t*4 + i)*0.4;
       ctx.fillStyle = `rgba(180,255,100,${gl})`;
@@ -1448,29 +1447,24 @@ function drawForestBackdrop(){
   }
   ctx.restore();
 
-  // Гигантские грибы
   ctx.save();
   ctx.globalAlpha = 0.4;
   const mushOff = (G.distance * 0.3) % 600;
   for (let i = -1; i < 3; i++){
     const mx = i*600 - mushOff + 250;
     const mh = 40 + (i%2)*20;
-    // Ножка
     ctx.fillStyle = '#d8d0c0';
     ctx.fillRect(mx - 5, gy - mh, 10, mh);
-    // Шляпка
     ctx.fillStyle = '#a02020';
     ctx.beginPath();
     ctx.ellipse(mx, gy - mh, 25, 12, 0, Math.PI, 0);
     ctx.fill();
-    // Точки
     ctx.fillStyle = '#fff';
     ctx.beginPath(); ctx.arc(mx - 10, gy - mh - 4, 3, 0, Math.PI*2); ctx.fill();
     ctx.beginPath(); ctx.arc(mx + 8, gy - mh - 6, 4, 0, Math.PI*2); ctx.fill();
   }
   ctx.restore();
 
-  // Светлячки
   ctx.save();
   for (let i = 0; i < 20; i++){
     const fx = (i * 89 + t * 30) % W;
@@ -1487,7 +1481,6 @@ function drawCosmicBackdrop(){
   const gy = G.groundY();
   const t = G.t;
 
-  // Планеты
   ctx.save();
   ctx.globalAlpha = 0.5;
   const planets = [
@@ -1506,7 +1499,6 @@ function drawCosmicBackdrop(){
   }
   ctx.restore();
 
-  // Порталы
   ctx.save();
   ctx.globalAlpha = 0.4;
   const portalOff = (G.distance * 0.2) % 700;
@@ -1524,7 +1516,6 @@ function drawCosmicBackdrop(){
     ctx.beginPath();
     ctx.ellipse(px, py, 22*pulse, 38*pulse, 0, 0, Math.PI*2);
     ctx.stroke();
-    // Внутреннее свечение
     const pg = ctx.createRadialGradient(px, py, 2, px, py, 30*pulse);
     pg.addColorStop(0, 'rgba(244,114,182,.6)');
     pg.addColorStop(1, 'rgba(244,114,182,0)');
@@ -1533,7 +1524,6 @@ function drawCosmicBackdrop(){
   }
   ctx.restore();
 
-  // Кристаллы на заднем плане
   ctx.save();
   ctx.globalAlpha = 0.35;
   const crystOff = (G.distance * 0.25) % 400;
@@ -1555,7 +1545,6 @@ function drawCosmicBackdrop(){
   }
   ctx.restore();
 
-  // Звёздная пыль
   ctx.save();
   for (let i = 0; i < 40; i++){
     const sx = (i * 173 + t * 20) % W;
@@ -1676,25 +1665,21 @@ function drawObstacle(o){
     ctx.fillRect(-o.w/2-2, -o.h-3, o.w+4, 6);
     ctx.beginPath(); ctx.arc(0, -o.h+10, 3+Math.sin(G.t*5)*0.8, 0, Math.PI*2); ctx.fill();
   }
-  // ===== УНИКАЛЬНЫЕ ПРЕПЯТСТВИЯ =====
   else if (o.type==='cactus'){
     const sway = Math.sin(G.t*2 + o.phase)*2;
     ctx.fillStyle = '#2d6a2d';
     ctx.fillRect(-6, -o.h, 12, o.h);
     ctx.fillStyle = '#1f4a1f';
     ctx.fillRect(-6, -o.h, 5, o.h);
-    // Руки
     ctx.fillStyle = '#2d6a2d';
     ctx.fillRect(-18 + sway, -o.h*0.7, 10, 20);
     ctx.fillRect(8 + sway, -o.h*0.55, 10, 16);
-    // Колючки
     ctx.strokeStyle = '#e0f0d0'; ctx.lineWidth = 1;
     for (let i = 0; i < 6; i++){
       const y = -o.h + 10 + i*8;
       ctx.beginPath(); ctx.moveTo(-6, y); ctx.lineTo(-10, y-2); ctx.stroke();
       ctx.beginPath(); ctx.moveTo(6, y); ctx.lineTo(10, y-2); ctx.stroke();
     }
-    // Цветок
     ctx.fillStyle = '#ff6a9a';
     ctx.beginPath(); ctx.arc(0, -o.h-2, 4, 0, Math.PI*2); ctx.fill();
   }
@@ -1713,12 +1698,10 @@ function drawObstacle(o){
     ctx.lineTo(o.w/2, 0);
     ctx.lineTo(0, 0);
     ctx.closePath(); ctx.fill();
-    // Иероглифы
     ctx.fillStyle = '#8a6030';
     for (let i = 0; i < 3; i++){
       ctx.fillRect(-4, -o.h + 15 + i*18, 8, 4);
     }
-    // Песок сыпется
     ctx.fillStyle = 'rgba(200,160,90,.5)';
     for (let i = 0; i < 3; i++){
       const sy = (G.t*40 + i*20) % o.h;
@@ -1780,7 +1763,6 @@ function drawObstacle(o){
     ctx.beginPath();
     ctx.ellipse(0, -o.h*0.35, o.w/3, o.h*0.3, 0, 0, Math.PI*2);
     ctx.fill();
-    // Пузыри лавы
     for (let i = 0; i < 3; i++){
       const by = -o.h*0.3 - ((G.t*30 + i*20) % 25);
       const bx = Math.sin(G.t*5 + i*2) * 10;
@@ -1798,7 +1780,6 @@ function drawObstacle(o){
     ctx.beginPath();
     ctx.arc(0 + wob, -o.h*0.5, o.h*0.5, 0, Math.PI*2);
     ctx.fill();
-    // Трещины
     ctx.strokeStyle = '#ffcc40'; ctx.lineWidth = 1.5;
     ctx.beginPath();
     ctx.moveTo(-8, -o.h*0.7); ctx.lineTo(-2, -o.h*0.5); ctx.lineTo(-6, -o.h*0.3);
@@ -1806,12 +1787,10 @@ function drawObstacle(o){
     ctx.stroke();
   }
   else if (o.type==='bonealtar'){
-    // Алтарь
     ctx.fillStyle = '#2a1040';
     ctx.fillRect(-o.w/2, -o.h*0.4, o.w, o.h*0.4);
     ctx.fillStyle = '#3a1a55';
     ctx.fillRect(-o.w/2, -o.h*0.4, o.w, 6);
-    // Кости
     ctx.strokeStyle = '#c8b8ff'; ctx.lineWidth = 4; ctx.lineCap = 'round';
     for (let i = 0; i < 3; i++){
       const bx = -o.w/4 + i*o.w/4;
@@ -1821,20 +1800,17 @@ function drawObstacle(o){
       ctx.lineTo(bx + 6, by - 20 - i*5);
       ctx.stroke();
     }
-    // Череп
     ctx.fillStyle = '#e0d8f0';
     ctx.beginPath(); ctx.arc(0, -o.h - 5, 10, 0, Math.PI*2); ctx.fill();
     ctx.fillStyle = '#2a1040';
     ctx.beginPath(); ctx.arc(-3, -o.h - 6, 2.5, 0, Math.PI*2); ctx.fill();
     ctx.beginPath(); ctx.arc(3, -o.h - 6, 2.5, 0, Math.PI*2); ctx.fill();
-    // Свечение глаз
     const gl = 0.5 + Math.sin(G.t*5)*0.4;
     ctx.fillStyle = `rgba(168,85,247,${gl})`;
     ctx.beginPath(); ctx.arc(-3, -o.h - 6, 1.5, 0, Math.PI*2); ctx.fill();
     ctx.beginPath(); ctx.arc(3, -o.h - 6, 1.5, 0, Math.PI*2); ctx.fill();
   }
   else if (o.type==='skulltower'){
-    // Башня из черепов
     for (let i = 0; i < 4; i++){
       const sy = -o.h + 15 + i*18;
       const sx = Math.sin(G.t*2 + i)*2;
@@ -1844,22 +1820,18 @@ function drawObstacle(o){
       ctx.beginPath(); ctx.arc(sx - 3, sy - 1, 2, 0, Math.PI*2); ctx.fill();
       ctx.beginPath(); ctx.arc(sx + 3, sy - 1, 2, 0, Math.PI*2); ctx.fill();
     }
-    // Свечение
     const gl = 0.3 + Math.sin(G.t*3)*0.2;
     ctx.fillStyle = `rgba(168,85,247,${gl})`;
     ctx.beginPath(); ctx.arc(0, -o.h*0.5, o.w*0.6, 0, Math.PI*2); ctx.fill();
   }
   else if (o.type==='mushroom'){
     const sway = Math.sin(G.t*2 + o.phase)*2;
-    // Ножка
     ctx.fillStyle = '#e0d8c8';
     ctx.fillRect(-5, -o.h*0.6, 10, o.h*0.6);
-    // Шляпка
     ctx.fillStyle = '#c02020';
     ctx.beginPath();
     ctx.ellipse(sway, -o.h*0.6, o.w*0.5, o.h*0.45, 0, Math.PI, 0);
     ctx.fill();
-    // Точки
     ctx.fillStyle = '#fff';
     ctx.beginPath(); ctx.arc(sway - 8, -o.h*0.75, 3, 0, Math.PI*2); ctx.fill();
     ctx.beginPath(); ctx.arc(sway + 6, -o.h*0.8, 4, 0, Math.PI*2); ctx.fill();
@@ -1871,7 +1843,6 @@ function drawObstacle(o){
     ctx.moveTo(0, 0);
     ctx.quadraticCurveTo(-10, -o.h*0.5, 0, -o.h);
     ctx.stroke();
-    // Шипы
     ctx.fillStyle = '#1a3a1a';
     for (let i = 0; i < 6; i++){
       const y = -o.h + i*(o.h/6);
@@ -1882,32 +1853,27 @@ function drawObstacle(o){
       ctx.lineTo(0, y + 2);
       ctx.closePath(); ctx.fill();
     }
-    // Светящийся цветок
     const gl = 0.5 + Math.sin(G.t*3)*0.3;
     ctx.fillStyle = `rgba(180,255,100,${gl})`;
     ctx.beginPath(); ctx.arc(0, -o.h, 5, 0, Math.PI*2); ctx.fill();
   }
   else if (o.type==='portal'){
     const pulse = 1 + Math.sin(G.t*3 + o.phase)*0.1;
-    // Внешнее кольцо
     ctx.strokeStyle = '#f472b6';
     ctx.lineWidth = 3;
     ctx.beginPath();
     ctx.ellipse(0, -o.h*0.5, o.w*0.4*pulse, o.h*0.5*pulse, 0, 0, Math.PI*2);
     ctx.stroke();
-    // Внутреннее кольцо
     ctx.strokeStyle = '#38bdf8';
     ctx.lineWidth = 2;
     ctx.beginPath();
     ctx.ellipse(0, -o.h*0.5, o.w*0.28*pulse, o.h*0.38*pulse, 0, 0, Math.PI*2);
     ctx.stroke();
-    // Свечение
     const grd = ctx.createRadialGradient(0, -o.h*0.5, 2, 0, -o.h*0.5, o.w*0.5);
     grd.addColorStop(0, `rgba(244,114,182,${0.5 + Math.sin(G.t*4)*0.3})`);
     grd.addColorStop(1, 'rgba(244,114,182,0)');
     ctx.fillStyle = grd;
     ctx.beginPath(); ctx.ellipse(0, -o.h*0.5, o.w*0.4*pulse, o.h*0.5*pulse, 0, 0, Math.PI*2); ctx.fill();
-    // Частицы вокруг
     for (let i = 0; i < 4; i++){
       const ang = G.t*2 + i*Math.PI/2;
       const r = o.w*0.5 + Math.sin(G.t*3 + i)*5;
@@ -1919,7 +1885,6 @@ function drawObstacle(o){
   }
   else if (o.type==='prism'){
     const hue = (o.hue + G.t*30) % 360;
-    // Призма
     ctx.fillStyle = `hsl(${hue},80%,55%)`;
     ctx.beginPath();
     ctx.moveTo(0, -o.h);
@@ -1927,14 +1892,12 @@ function drawObstacle(o){
     ctx.lineTo(0, 0);
     ctx.lineTo(o.w/2, -o.h*0.3);
     ctx.closePath(); ctx.fill();
-    // Грани
     ctx.fillStyle = `hsl(${hue},90%,75%)`;
     ctx.beginPath();
     ctx.moveTo(0, -o.h);
     ctx.lineTo(0, 0);
     ctx.lineTo(o.w/2, -o.h*0.3);
     ctx.closePath(); ctx.fill();
-    // Радужное свечение
     const grd = ctx.createRadialGradient(0, -o.h*0.5, 2, 0, -o.h*0.5, o.w);
     grd.addColorStop(0, `hsla(${hue},100%,70%,.6)`);
     grd.addColorStop(1, `hsla(${hue},100%,70%,0)`);
@@ -1964,9 +1927,18 @@ function drawCoin(c){
   cg.addColorStop(0,'#fff3b0'); cg.addColorStop(0.6,'#facc15'); cg.addColorStop(1,'#c9920a');
   ctx.fillStyle = cg;
   ctx.beginPath(); ctx.arc(0,0,c.r,0,Math.PI*2); ctx.fill();
+  // Рисуем звезду вместо текста
   ctx.fillStyle = '#a3730a';
-  ctx.font = 'bold 12px sans-serif'; ctx.textAlign='center'; ctx.textBaseline='middle';
-  ctx.fillText('★', 0, 1);
+  ctx.beginPath();
+  for (let i = 0; i < 10; i++){
+    const ang = (i * Math.PI / 5) - Math.PI/2;
+    const rad = i % 2 === 0 ? 5 : 2.2;
+    const px = Math.cos(ang) * rad;
+    const py = Math.sin(ang) * rad;
+    i === 0 ? ctx.moveTo(px, py) : ctx.lineTo(px, py);
+  }
+  ctx.closePath();
+  ctx.fill();
   ctx.restore();
   ctx.globalAlpha = 0.5;
   ctx.fillStyle = '#fff';
@@ -2012,7 +1984,9 @@ function saveHistorySnapshot(){
     coinList: G.coinList.map(c => ({...c})),
     tornadoes: G.tornadoes.map(td => ({...td})),
     levelIndex: G.levelIndex,
-    levelStartDistance: G.levelStartDistance
+    levelStartDistance: G.levelStartDistance,
+    levelStartScore: G.levelStartScore,
+    levelStartCoins: G.levelStartCoins
   });
   const maxFrames = Math.ceil(HISTORY_SECONDS / 0.016) + 5;
   while (G.history.length > maxFrames) G.history.shift();
@@ -2049,6 +2023,8 @@ function rewindTime(seconds){
   if (best.levelIndex !== undefined){
     G.levelIndex = best.levelIndex;
     G.levelStartDistance = best.levelStartDistance;
+    G.levelStartScore = best.levelStartScore;
+    G.levelStartCoins = best.levelStartCoins;
   }
   mage.y = best.mageY;
   mage.vy = best.mageVy;
@@ -2061,12 +2037,7 @@ function rewindTime(seconds){
   document.getElementById('score').textContent = G.score;
   document.getElementById('coins').textContent = G.coins;
   document.getElementById('dist').textContent = Math.floor(G.distance/10);
-  if (G.ghostTime > 0) document.getElementById('ghost').textContent = '👻 Бесплотный: ' + G.ghostTime.toFixed(1) + 'с';
-  else document.getElementById('ghost').textContent = '👻 Бесплотный: —';
-  if (G.magnetTime > 0) document.getElementById('magnet').textContent = '🧲 Магнифико: ' + G.magnetTime.toFixed(1) + 'с';
-  else document.getElementById('magnet').textContent = '🧲 Магнифико: —';
-  if (G.levitateTime > 0) document.getElementById('levitate').textContent = '🕊 Левитация: ' + G.levitateTime.toFixed(1) + 'с';
-  else document.getElementById('levitate').textContent = '🕊 Левитация: —';
+  updateStatusBadges();
   updateHealthUI();
   updateLevelUI();
 
@@ -2090,6 +2061,21 @@ function rewindTime(seconds){
 
   G.shake = 0.7;
   setTimeout(()=>{ G.rewindActive = false; }, 900);
+}
+
+function updateStatusBadges(){
+  const ghostEl = document.getElementById('ghost');
+  const magnetEl = document.getElementById('magnet');
+  const levEl = document.getElementById('levitate');
+
+  if (G.ghostTime > 0) ghostEl.lastChild.textContent = ' Бесплотный: ' + G.ghostTime.toFixed(1) + 'с';
+  else ghostEl.lastChild.textContent = ' Бесплотный: —';
+
+  if (G.magnetTime > 0) magnetEl.lastChild.textContent = ' Магнифико: ' + G.magnetTime.toFixed(1) + 'с';
+  else magnetEl.lastChild.textContent = ' Магнифико: —';
+
+  if (G.levitateTime > 0) levEl.lastChild.textContent = ' Левитация: ' + G.levitateTime.toFixed(1) + 'с';
+  else levEl.lastChild.textContent = ' Левитация: —';
 }
 
 function drawHealBeam(){
@@ -2193,16 +2179,12 @@ function updateLevelUI(){
   const passed = Math.max(0, meters - startM);
   const goal = lvl.goal;
   const pct = Math.min(100, passed / goal * 100);
-
-  document.getElementById('levelName').textContent = lvl.name;
-  document.getElementById('levelNum').textContent = (G.levelIndex+1);
-  document.getElementById('levelGoal').textContent = goal;
   document.getElementById('levelProgressFill').style.width = pct + '%';
 }
 
 function showLevelBanner(){
   const lvl = currentLevel();
-  showSpellName(lvl.icon + ' ' + lvl.name, '#facc15');
+  showSpellName(lvl.name, '#facc15');
 }
 
 /* ================= ПЕРЕХОД МЕЖДУ УРОВНЯМИ ================= */
@@ -2225,7 +2207,7 @@ function levelComplete(){
   G.levelTransition = true;
   G.running = false;
   const lvl = currentLevel();
-  document.getElementById('lvlIcon').textContent = lvl.icon;
+  document.getElementById('lvlIcon').innerHTML = getLevelIcon(lvl.icon);
   document.getElementById('lvlTitle').textContent = 'Уровень пройден!';
   document.getElementById('lvlSub').textContent = lvl.name;
   document.getElementById('lvlStats').innerHTML =
@@ -2242,6 +2224,8 @@ function nextLevel(){
   document.getElementById('levelOverlay').style.display = 'none';
   G.levelIndex++;
   G.levelStartDistance = G.distance;
+  G.levelStartScore = G.score;
+  G.levelStartCoins = G.coins;
   G.obstacles = [];
   G.coinList = [];
   G.tornadoes = [];
@@ -2261,7 +2245,7 @@ function victory(){
   G.levelTransition = true;
   G.running = false;
   const lvl = currentLevel();
-  document.getElementById('lvlIcon').textContent = '👑';
+  document.getElementById('lvlIcon').innerHTML = ICONS.crown;
   document.getElementById('lvlTitle').textContent = 'Победа!';
   document.getElementById('lvlSub').textContent = 'Все 7 уровней пройдены';
   document.getElementById('lvlStats').innerHTML =
@@ -2309,12 +2293,12 @@ function updateWorld(dt){
     G.levitateTime -= dt;
     if (G.levitateTime <= 0){
       G.levitateTime = 0;
-      document.getElementById('levitate').textContent = '🕊 Левитация: —';
+      updateStatusBadges();
       mage.vy = 0;
       mage.onGround = false;
       G.landingGrace = 0.6;
     } else {
-      document.getElementById('levitate').textContent = '🕊 Левитация: ' + G.levitateTime.toFixed(1) + 'с';
+      updateStatusBadges();
     }
   }
 
@@ -2322,9 +2306,9 @@ function updateWorld(dt){
     G.ghostTime -= dt;
     if (G.ghostTime <= 0){
       G.ghostTime = 0;
-      document.getElementById('ghost').textContent = '👻 Бесплотный: —';
+      updateStatusBadges();
     } else {
-      document.getElementById('ghost').textContent = '👻 Бесплотный: ' + G.ghostTime.toFixed(1) + 'с';
+      updateStatusBadges();
     }
   }
 
@@ -2332,9 +2316,9 @@ function updateWorld(dt){
     G.magnetTime -= dt;
     if (G.magnetTime <= 0){
       G.magnetTime = 0;
-      document.getElementById('magnet').textContent = '🧲 Магнифико: —';
+      updateStatusBadges();
     } else {
-      document.getElementById('magnet').textContent = '🧲 Магнифико: ' + G.magnetTime.toFixed(1) + 'с';
+      updateStatusBadges();
     }
   }
 
@@ -2521,6 +2505,8 @@ function startGame(){
   G.landingGrace = 0;
   G.levelIndex = 0;
   G.levelStartDistance = 0;
+  G.levelStartScore = 0;
+  G.levelStartCoins = 0;
   healCooldown = 0;
   mage.x = Math.max(60, W*0.08);
   mage.y = 0; mage.vy = 0; mage.onGround = true; mage.jumps = 0;
@@ -2528,14 +2514,73 @@ function startGame(){
   document.getElementById('score').textContent = '0';
   document.getElementById('coins').textContent = '0';
   document.getElementById('dist').textContent = '0';
-  document.getElementById('ghost').textContent = '👻 Бесплотный: —';
-  document.getElementById('magnet').textContent = '🧲 Магнифико: —';
-  document.getElementById('levitate').textContent = '🕊 Левитация: —';
+  updateStatusBadges();
   document.getElementById('overlay').style.display = 'none';
   document.getElementById('levelOverlay').style.display = 'none';
   updateHealthUI();
   updateLevelUI();
   showLevelBanner();
+  last = performance.now();
+}
+
+/* ================= РЕСТАРТ УРОВНЯ ================= */
+function restartLevel(){
+  // Сброс состояния к началу текущего уровня
+  G.over = false;
+  G.running = true;
+  G.levelTransition = false;
+
+  // Восстановить очки/монеты/дистанцию на начало уровня
+  G.distance = G.levelStartDistance;
+  G.score = G.levelStartScore;
+  G.coins = G.levelStartCoins;
+
+  // Очистить всё, что накопилось
+  G.obstacles = [];
+  G.coinList = [];
+  G.tornadoes = [];
+  G.particles = [];
+  G.history = [];
+  G.rewindActive = false;
+
+  // Сброс таймеров
+  G.spawnTimer = 1.4;
+  G.coinTimer = 1.0;
+
+  // Сброс здоровья и статусов
+  G.health = G.maxHealth;
+  G.ghostTime = 0;
+  G.magnetTime = 0;
+  G.levitateTime = 0;
+  G.levitateHeight = 0;
+  G.levitateTarget = 0;
+  G.confuseTime = 0;
+  G.invulnTime = 0;
+  G.damageFlash = 0;
+  G.landingGrace = 0;
+  G.healBeamTime = 0;
+  G.shake = 0;
+  G.flashAlpha = 0;
+
+  // Сброс мага
+  mage.x = Math.max(60, W*0.08);
+  mage.y = 0;
+  mage.vy = 0;
+  mage.onGround = true;
+  mage.jumps = 0;
+  mage.castPose = 0;
+
+  // UI
+  document.getElementById('score').textContent = G.score;
+  document.getElementById('coins').textContent = G.coins;
+  document.getElementById('dist').textContent = Math.floor(G.distance/10);
+  updateStatusBadges();
+  updateHealthUI();
+  updateLevelUI();
+
+  document.getElementById('overlay').style.display = 'none';
+  document.getElementById('levelOverlay').style.display = 'none';
+
   last = performance.now();
 }
 
@@ -2551,9 +2596,12 @@ function gameOver(){
     <p>Очки: <span class="key">${G.score}</span></p>
     <p>Монеты: <span class="key">${G.coins}</span></p>
     <p>Пройдено: <span class="key">${Math.floor(G.distance/10)} м</span></p>
-    <button id="restart-btn">Играть снова</button>
+    <button id="restart-btn">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+      Начать уровень заново
+    </button>
   `;
-  document.getElementById('restart-btn').onclick = ()=>{ startGame(); };
+  document.getElementById('restart-btn').onclick = ()=>{ restartLevel(); };
   if (navigator.vibrate) navigator.vibrate([200, 100, 200]);
 }
 
@@ -2591,7 +2639,7 @@ let ghostCooldown = 0, destroyCooldown = 0, magnetCooldown = 0, tempusCooldown =
 function initRecognition(){
   const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
   if (!SR){
-    document.getElementById('mic-btn').textContent = '🎤 Распознавание недоступно';
+    document.getElementById('mic-btn').lastChild.textContent = ' Распознавание недоступно';
     return null;
   }
   const rec = new SR();
@@ -2612,14 +2660,12 @@ function initRecognition(){
 
     const now = performance.now();
 
-    // interim — срабатывает почти мгновенно
     if (cleanInterim){
       if (!(cleanInterim === lastVoice && now - lastVoiceTime < 250)){
         lastVoice = cleanInterim; lastVoiceTime = now;
         handleVoice(cleanInterim);
       }
     }
-    // final — на случай, если interim не успел
     if (cleanFinal){
       if (!(cleanFinal === lastVoice && now - lastVoiceTime < 250)){
         lastVoice = cleanFinal; lastVoiceTime = now;
@@ -2630,7 +2676,7 @@ function initRecognition(){
 
   rec.onerror = (e)=>{
     if (e.error === 'not-allowed' || e.error === 'service-not-allowed'){
-      document.getElementById('mic-btn').textContent = '🎤 Нет доступа';
+      document.getElementById('mic-btn').lastChild.textContent = ' Нет доступа';
       listening = false;
     }
   };
@@ -2643,7 +2689,7 @@ function initRecognition(){
 
 async function requestMicAndStart(){
   const startBtn = document.getElementById('start-btn');
-  if (startBtn){ startBtn.disabled = true; startBtn.textContent = 'Запрашиваю микрофон...'; }
+  if (startBtn){ startBtn.disabled = true; startBtn.lastChild.textContent = ' Запрашиваю микрофон...'; }
   if (!recognition) recognition = initRecognition();
   try {
     const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
@@ -2653,11 +2699,11 @@ async function requestMicAndStart(){
         recognition.start();
         listening = true;
         micBtn.classList.add('listening');
-        micBtn.textContent = '🎙 Слушаю...';
+        micBtn.lastChild.textContent = ' Слушаю...';
       } catch(err){ console.warn(err); }
     }
   } catch(err){
-    micBtn.textContent = '🎤 Микрофон недоступен';
+    micBtn.lastChild.textContent = ' Микрофон недоступен';
   }
   startGame();
 }
@@ -2667,15 +2713,15 @@ function castSanguis(){
   G.healBeamTime = HEAL_BEAM_DURATION;
   if (G.health >= G.maxHealth){
     showSpellName('САНГУИС', '#f9a8d4');
-    document.getElementById('spell').textContent = '❤️ Уже полное здоровье!';
-    setTimeout(()=>{ document.getElementById('spell').textContent = '✨ Заклинание: готово'; }, 1200);
+    document.getElementById('spell').lastChild.textContent = ' Уже полное здоровье!';
+    setTimeout(()=>{ document.getElementById('spell').lastChild.textContent = ' Заклинание: готово'; }, 1200);
     return;
   }
   G.health = Math.min(G.maxHealth, G.health + 1);
   startCast('heal');
   showSpellName('САНГУИС', '#f9a8d4');
-  document.getElementById('spell').textContent = '❤️ +1 сердце!';
-  setTimeout(()=>{ document.getElementById('spell').textContent = '✨ Заклинание: готово'; }, 1400);
+  document.getElementById('spell').lastChild.textContent = ' +1 сердце!';
+  setTimeout(()=>{ document.getElementById('spell').lastChild.textContent = ' Заклинание: готово'; }, 1400);
   updateHealthUI();
 
   for (let i=0;i<40;i++){
@@ -2723,9 +2769,9 @@ function castGhost(){
   G.ghostTime = 15;
   startCast('ghost');
   showSpellName('ФОКУС ПОКУС', '#7dd3fc');
-  document.getElementById('ghost').textContent = '👻 Бесплотный: 15.0с';
-  document.getElementById('spell').textContent = '✨ Фокус Покус!';
-  setTimeout(()=>{ document.getElementById('spell').textContent = '✨ Заклинание: готово'; }, 1400);
+  updateStatusBadges();
+  document.getElementById('spell').lastChild.textContent = ' Фокус Покус!';
+  setTimeout(()=>{ document.getElementById('spell').lastChild.textContent = ' Заклинание: готово'; }, 1400);
   if (navigator.vibrate) navigator.vibrate(60);
 }
 
@@ -2733,8 +2779,8 @@ function castDestroy(){
   if (!G.running || G.over || G.levelTransition) return;
   startCast('destroy');
   showSpellName('АБРАКАДАБРА', '#fbbf24');
-  document.getElementById('spell').textContent = '💥 Абракадабра!';
-  setTimeout(()=>{ document.getElementById('spell').textContent = '✨ Заклинание: готово'; }, 1200);
+  document.getElementById('spell').lastChild.textContent = ' Абракадабра!';
+  setTimeout(()=>{ document.getElementById('spell').lastChild.textContent = ' Заклинание: готово'; }, 1200);
   let target = null;
   for (const o of G.obstacles){
     if (o.x + o.w/2 > mage.x - 10){
@@ -2763,9 +2809,9 @@ function castMagnet(){
   G.magnetTime = 10;
   startCast('magnet');
   showSpellName('МАГНИФИКО', '#c084fc');
-  document.getElementById('magnet').textContent = '🧲 Магнифико: 10.0с';
-  document.getElementById('spell').textContent = '🧲 Магнифико!';
-  setTimeout(()=>{ document.getElementById('spell').textContent = '✨ Заклинание: готово'; }, 1200);
+  updateStatusBadges();
+  document.getElementById('spell').lastChild.textContent = ' Магнифико!';
+  setTimeout(()=>{ document.getElementById('spell').lastChild.textContent = ' Заклинание: готово'; }, 1200);
   if (navigator.vibrate) navigator.vibrate([30,20,30,20,60]);
 }
 
@@ -2773,8 +2819,8 @@ function castTempus(){
   if (!G.running || G.over || G.levelTransition) return;
   startCast('tempus');
   showSpellName('ТЕМПУС', '#38bdf8');
-  document.getElementById('spell').textContent = '⏳ Темпус!';
-  setTimeout(()=>{ document.getElementById('spell').textContent = '✨ Заклинание: готово'; }, 1200);
+  document.getElementById('spell').lastChild.textContent = ' Темпус!';
+  setTimeout(()=>{ document.getElementById('spell').lastChild.textContent = ' Заклинание: готово'; }, 1200);
   rewindTime(7);
   if (navigator.vibrate) navigator.vibrate([60,40,60,40,120]);
 }
@@ -2783,8 +2829,8 @@ function castTornado(){
   if (!G.running || G.over || G.levelTransition) return;
   startCast('tornado');
   showSpellName('ТОРНАДО', '#a3e635');
-  document.getElementById('spell').textContent = '🌪 Торнадо!';
-  setTimeout(()=>{ document.getElementById('spell').textContent = '✨ Заклинание: готово'; }, 1400);
+  document.getElementById('spell').lastChild.textContent = ' Торнадо!';
+  setTimeout(()=>{ document.getElementById('spell').lastChild.textContent = ' Заклинание: готово'; }, 1400);
   spawnTornado(mage.x + 30, W + 200);
   if (navigator.vibrate) navigator.vibrate([30,30,30,30,150]);
 }
@@ -2796,9 +2842,9 @@ function castLevitate(){
   G.levitateHeight = 260;
   startCast('levitate');
   showSpellName('ЛЕВИТАЦИЯ', '#fde68a');
-  document.getElementById('levitate').textContent = '🕊 Левитация: 10.0с';
-  document.getElementById('spell').textContent = '🕊 Левитация!';
-  setTimeout(()=>{ document.getElementById('spell').textContent = '✨ Заклинание: готово'; }, 1400);
+  updateStatusBadges();
+  document.getElementById('spell').lastChild.textContent = ' Левитация!';
+  setTimeout(()=>{ document.getElementById('spell').lastChild.textContent = ' Заклинание: готово'; }, 1400);
 
   for (let i=0;i<40;i++){
     G.particles.push({
@@ -2823,13 +2869,13 @@ micBtn.addEventListener('click', ()=>{
       recognition.start();
       listening = true;
       micBtn.classList.add('listening');
-      micBtn.textContent = '🎙 Слушаю...';
-    } catch(err){ micBtn.textContent = '🎤 Ошибка запуска'; }
+      micBtn.lastChild.textContent = ' Слушаю...';
+    } catch(err){ micBtn.lastChild.textContent = ' Ошибка запуска'; }
   } else {
     listening = false;
     try{ recognition.stop(); }catch(_){}
     micBtn.classList.remove('listening');
-    micBtn.textContent = '🎤 Включить микрофон';
+    micBtn.lastChild.textContent = ' Включить микрофон';
   }
 });
 
@@ -2860,6 +2906,7 @@ window.addEventListener('resize', ()=>{
 });
 
 mage.x = Math.max(60, W*0.08);
+updateHealthUI();
 updateLevelUI();
 loop(performance.now());
 </script>
